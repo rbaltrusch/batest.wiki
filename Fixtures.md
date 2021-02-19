@@ -8,7 +8,7 @@ Note that the contents of variables declared in the *setup.bat* file **can** be 
 
 ## Deinitialization
 
-Note that it is good practice for any variables declared in the *setup.bat* file to be deinitialized in the [*teardown.bat*](https://github.com/rbaltrusch/batest/wiki/teardown) file of the same tests directory. Otherwise, you risk that the declared variables affect any tests run in a different tests directory, which may not be desireable.
+It is good practice for any variables declared in the *setup.bat* file to be deinitialized in the [*teardown.bat*](https://github.com/rbaltrusch/batest/wiki/teardown) file of the same tests directory. Otherwise, you risk that the declared variables affect any tests run in a different tests directory, which may not be desireable.
 
 ## More information
 
