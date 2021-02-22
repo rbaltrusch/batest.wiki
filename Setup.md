@@ -8,4 +8,4 @@ The setup file may be used to setup [test fixtures](https://github.com/rbaltrusc
 
 ## Examples
 
-For an example tests directory using setup and teardown files, see [this example](https://github.com/rbaltrusch/batest/tree/master/examples/setup_teardown_example)
+For an example *tests* directory using setup and teardown files, see [this example](https://github.com/rbaltrusch/batest/tree/master/examples/setup_teardown_example).
