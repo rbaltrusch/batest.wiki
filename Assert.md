@@ -12,7 +12,7 @@ else
 
 Note that a passing assertion sets the ERRORLEVEL to 0, while a failing assertion sets the ERRORLEVEL to 1. Setting a custom ERRORLEVEL is not supported yet.
 
-The assert statement is called in the following:
+The assert statement is called in the following format:
 ```batch
 call assert [NOT] CONDITION [ERROR_MESSAGE]
 ```
