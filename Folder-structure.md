@@ -13,10 +13,10 @@ The folder containing the scripts to be tested should contain a subfolder called
 
 All test files must end with the suffix *_test* to be recognized and run by batest. For example, *some_test.bat* would be recognized and run by batest, but *test_something.bat* would not be.
 
-To list all test files recognized by batest under a path without actually running them, use the batest list option, as in the example below:
+To list all test files recognized by batest under a path without actually running them, use the *--list [-l]* option, as in the example below:
 
 ```
-batest list "path/to/folder"
+batest --list "path/to/folder"
 ```
 
 ## More information
