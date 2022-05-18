@@ -80,6 +80,47 @@ The following example asserts that ERRORLEVEL is greater than or equal to 1. If 
 call assert ERRORLEVEL 1 "Error level is not geq 1"
 ```
 
+## Common pitfalls
+
+### Assert in local scope
+
+As all changes to variables are discarded when exiting a local scope, an assertion that failed inside a local scope will not actually change the errorlevel variable, causing the test to look as if it passed when it maybe didn't:
+
+```batch
+::Don't do this
+setlocal
+assert 1 EQU 2
+```
+
+### Multiple asserts in one file
+
+When using multiple assertion statements, it is imperative to check the errorlevel after each assert, as otherwise only the errorlevel of the final assert in the file would get propagated and presented in the test report.
+
+#### Wrong and dangerous:
+
+Here, the first assert fails due to its condition not being met (1 is not equal to 2), while the second assert passes. This will cause the errorlevel of the first assert to be overwritten by the second, and the test will appear as having passed:
+
+```batch
+::this test file should fail but doesn't
+assert 1 EQU 2
+assert 1 EQU 1
+```
+
+#### Good:
+
+In the example below, the test correctly fails and exits after the first assert, failing the entire test:
+
+```batch
+assert 1 EQU 2
+if errorlevel 1 exit /b %errorlevel%
+
+assert 1 EQU 1
+```
+
+## Path
+
+Note that the assert.bat file needs to be on the batchfile PATH while running batest.bat to test code.
+
 ## More information
 
 More information may be found directly on the command-line using:
